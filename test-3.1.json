@@ -81,7 +81,7 @@
         "type" : "string",
         "deprecated" : true,
         "enum" : [ "DGI", "DGU" ],
-        "x-deprecated" : "replaced with ClientOpEnum"
+        "x-deprecated" : [ "replaced with ClientOpEnum" ]
       },
       "ClientOpEnum" : {
         "type" : "string",

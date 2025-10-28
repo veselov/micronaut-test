@@ -74,7 +74,6 @@
         <dependency>
             <groupId>io.micronaut</groupId>
             <artifactId>micronaut-http-client</artifactId>
-            <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>io.micronaut.test</groupId>
@@ -85,6 +84,24 @@
             <groupId>io.mockk</groupId>
             <artifactId>mockk</artifactId>
             <scope>test</scope>
+        </dependency>
+        <!-- Reactor for Mono/Flux used by the generated client -->
+        <dependency>
+            <groupId>io.projectreactor</groupId>
+            <artifactId>reactor-core</artifactId>
+        </dependency>
+
+        <!-- Jakarta Validation API for @Valid, @NotNull, etc. -->
+        <dependency>
+            <groupId>jakarta.validation</groupId>
+            <artifactId>jakarta.validation-api</artifactId>
+            <!-- version is managed by Micronaut BOM if you import it; otherwise pick 3.0.x/3.1.x -->
+        </dependency>
+
+        <!-- Micronaut validation (runtime support + transitive javax/jakarta types) -->
+        <dependency>
+            <groupId>io.micronaut.validation</groupId>
+            <artifactId>micronaut-validation</artifactId>
         </dependency>
     </dependencies>
     <build>
