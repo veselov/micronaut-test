@@ -8,40 +8,88 @@
   "servers" : [ {
     "url" : "/"
   } ],
-  "paths" : {
-    "/binary/blind_upload" : {
-      "description" : "a",
-      "post" : {
-        "requestBody" : {
-          "content" : {
-            "application/octet-stream" : {
-            }
-          }
-        },
-        "responses" : {
-          "200" : {
-            "description" : "",
-            "content" : {
-              "application/json" : {
-                "schema" : {
-                  "$ref" : "#/components/schemas/UploadResponse"
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  },
   "components" : {
     "schemas" : {
-      "ObjectScope" : {
-        "type" : "string",
-        "enum" : [ "GLOBAL", "TENANCY", "USER" ]
-      },
-      "UploadResponse" : {
+      "CDBAttributeUsage" : {
         "type" : "object",
-        "description" : "Used as a response to binary upload initiation request."
+        "description" : "g",
+        "properties" : {
+          "instance" : {
+            "type" : "boolean",
+            "description" : "d"
+          },
+          "instanceOrder" : {
+            "type" : "integer",
+            "format" : "int64",
+            "description" : "d"
+          },
+          "ui" : {
+            "type" : "object",
+            "description" : "d",
+            "properties" : {
+              "group" : {
+                "type" : "object",
+                "description" : "d",
+                "properties" : {
+                  "id" : {
+                    "type" : "string",
+                    "description" : "d."
+                  }
+                },
+                "required" : [ "id" ]
+              },
+              "boolean" : {
+                "type" : "object",
+                "description" : "d",
+                "properties" : {
+                  "true" : {
+                    "$ref" : "#/components/schemas/MLString",
+                    "description" : "x"
+                  },
+                  "false" : {
+                    "$ref" : "#/components/schemas/MLString",
+                    "description" : "x"
+                  },
+                  "null" : {
+                    "$ref" : "#/components/schemas/MLString",
+                    "description" : "x"
+                  },
+                  "toggle" : {
+                    "type" : "object",
+                    "description" : "x",
+                    "properties" : {
+                      "true" : {
+                        "$ref" : "#/components/schemas/MLString",
+                        "description" : "f"
+                      },
+                      "false" : {
+                        "$ref" : "#/components/schemas/MLString",
+                        "description" : "f"
+                      }
+                    },
+                    "required" : [ "true", "false" ]
+                  }
+                },
+                "required" : [ "null", "true", "false", "toggle" ]
+              }
+            },
+            "required" : [ "boolean", "group" ]
+          },
+          "unit" : {
+            "type" : "boolean",
+            "description" : "v"
+          },
+          "unitOrder" : {
+            "type" : "integer",
+            "format" : "int64",
+            "description" : "a"
+          }
+        }
+      },
+      "MLString" : {
+        "type" : "object",
+        "additionalProperties" : true,
+        "description" : "a."
       }
     }
   }
