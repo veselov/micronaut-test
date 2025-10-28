@@ -9,15 +9,12 @@
     "url" : "/"
   } ],
   "paths" : {
-    "/cdb/client/get" : {
-      "description" : "does something",
+    "/binary/blind_upload" : {
+      "description" : "a",
       "post" : {
         "requestBody" : {
           "content" : {
-            "application/json" : {
-              "schema" : {
-                "$ref" : "#/components/schemas/CDBObjectInfoRequest"
-              }
+            "application/octet-stream" : {
             }
           }
         },
@@ -27,7 +24,7 @@
             "content" : {
               "application/json" : {
                 "schema" : {
-                  "$ref" : "#/components/schemas/ClientInfo"
+                  "$ref" : "#/components/schemas/UploadResponse"
                 }
               }
             }
@@ -38,68 +35,13 @@
   },
   "components" : {
     "schemas" : {
-
-      "ClientInfo" : {
-        "description" : "info"
-      },
-
-      "CDBObjectInfoRequest" : {
-        "type" : "object",
-        "description" : "some class",
-        "properties" : {
-          "clientPermission" : {
-            "$ref" : "#/components/schemas/ClientOpEnum",
-            "description" : "a"
-          },
-          "includeGroups" : {
-            "type" : "boolean",
-            "default" : false,
-            "description" : "b."
-          },
-          "includeUpdateEndpoints" : {
-            "type" : "boolean",
-            "description" : "c."
-          },
-          "permission" : {
-            "$ref" : "#/components/schemas/DevOpEnum",
-            "deprecated" : true,
-            "x-deprecated" : "don't use"
-          },
-          "updateWindow" : {
-            "type" : "boolean",
-            "default" : true,
-            "description" : "whatever"
-          },
-          "versionHistory" : {
-            "type" : "boolean",
-            "default" : false,
-            "description" : "choo-choo"
-          }
-        }
-      },
-      "DevOpEnum" : {
+      "ObjectScope" : {
         "type" : "string",
-        "deprecated" : true,
-        "enum" : [ "DGI", "DGU" ],
-        "x-deprecated" : [ "replaced with ClientOpEnum" ]
+        "enum" : [ "GLOBAL", "TENANCY", "USER" ]
       },
-      "ClientOpEnum" : {
-        "type" : "string",
-        "enum" : [ "CGI", "CGU" ]
-      }
-    },
-    "x-annotations" : {
-      "x-xl4-enum-deprecated" : {
+      "UploadResponse" : {
         "type" : "object",
-        "description" : "Lists deprecated enum values, with keys being the enum values, and values - deprecation information"
-      },
-      "x-deprecated" : {
-        "type" : "string",
-        "description" : "Indicates that the annotated object is deprecated, can be a type, a property of a type, endpoint or endpoint method, etc. The value is the statement that explains the deprecation and specifies the new alternative for deprecated functionality."
-      },
-      "x-xl4-enum-doc" : {
-        "type" : "object",
-        "description" : "Describes the enumeration. The key of the object are the enum values, and the value is the documentation statement for that value."
+        "description" : "Used as a response to binary upload initiation request."
       }
     }
   }
