@@ -10,86 +10,120 @@
   } ],
   "components" : {
     "schemas" : {
-      "CDBAttributeUsage" : {
+      "AttributeClientObjectSort" : {
+        "allOf" : [ {
+          "$ref" : "#/components/schemas/ClientObjectSort"
+        }, {
+          "type" : "object",
+          "properties" : {
+            "attribute" : {
+              "$ref" : "#/components/schemas/CFARef",
+              "description" : "Name of the unit attribute to sort the response by"
+            }
+          }
+        } ]
+      },
+      "ClientObjectSort" : {
+        "$ref" : "#/components/schemas/ObjectSort"
+      },
+      "ObjectSort" : {
         "type" : "object",
-        "description" : "g",
+        "discriminator" : {
+          "propertyName" : "_o"
+        },
         "properties" : {
-          "instance" : {
+          "_o" : {
+            "type" : "string",
+            "description" : "Used as a discriminator value between implementations of this type"
+          },
+          "ascending" : {
             "type" : "boolean",
-            "description" : "d"
-          },
-          "instanceOrder" : {
-            "type" : "integer",
-            "format" : "int64",
-            "description" : "d"
-          },
-          "ui" : {
-            "type" : "object",
-            "description" : "d",
-            "properties" : {
-              "group" : {
-                "type" : "object",
-                "description" : "d",
-                "properties" : {
-                  "id" : {
-                    "type" : "string",
-                    "description" : "d."
-                  }
-                },
-                "required" : [ "id" ]
-              },
-              "boolean" : {
-                "type" : "object",
-                "description" : "d",
-                "properties" : {
-                  "true" : {
-                    "$ref" : "#/components/schemas/MLString",
-                    "description" : "x"
-                  },
-                  "false" : {
-                    "$ref" : "#/components/schemas/MLString",
-                    "description" : "x"
-                  },
-                  "null" : {
-                    "$ref" : "#/components/schemas/MLString",
-                    "description" : "x"
-                  },
-                  "toggle" : {
-                    "type" : "object",
-                    "description" : "x",
-                    "properties" : {
-                      "true" : {
-                        "$ref" : "#/components/schemas/MLString",
-                        "description" : "f"
-                      },
-                      "false" : {
-                        "$ref" : "#/components/schemas/MLString",
-                        "description" : "f"
-                      }
-                    },
-                    "required" : [ "true", "false" ]
-                  }
-                },
-                "required" : [ "null", "true", "false", "toggle" ]
-              }
+            "description" : "Specifies whether the sort order is ascending or descending. If not specified, ascending sort is assumed."
+          }
+        },
+        "required" : [ "_o" ]
+      },
+      "CFARef" : {
+        "type" : "string",
+        "description" : "ref"
+      },
+      "BuiltInClientObjectSort" : {
+        "allOf" : [ {
+          "$ref" : "#/components/schemas/ClientObjectSort"
+        }, {
+          "type" : "object",
+          "properties" : {
+            "field" : {
+              "type" : "string",
+              "enum" : [ "unitId", "clientId", "clientClass", "unitClass" ]
+            }
+          }
+        } ]
+      },
+      "BuiltInUnitObjectSort" : {
+        "allOf" : [ {
+          "$ref" : "#/components/schemas/ClientObjectSort"
+        }, {
+          "type" : "object",
+          "properties" : {
+            "field" : {
+              "type" : "string",
+              "enum" : [ "unitId", "unitClass" ]
+            }
+          }
+        } ]
+      },
+      "CampaignUnitsRequest" : {
+        "allOf" : [ {
+          "$ref" : "#/components/schemas/PageRequest"
+        }, {
+          "type" : "object",
+          "properties" : {
+            "compare" : {
+              "type" : "boolean",
+              "description" : "m"
             },
-            "required" : [ "boolean", "group" ]
-          },
-          "unit" : {
+            "id" : {
+              "type" : "integer",
+              "format" : "int64",
+              "description" : "x"
+            },
+            "objectSort" : {
+              "type" : "array",
+              "description" : "List of sort requirements.",
+              "items" : {
+                "$ref" : "#/components/schemas/ClientObjectSort"
+              }
+            }
+          }
+        } ],
+        "description" : "r",
+        "required" : [ "id" ]
+      },
+      "PageRequest" : {
+        "type" : "object",
+        "description" : "Base type for requests that contain pagination instructions",
+        "properties" : {
+          "noCount" : {
             "type" : "boolean",
-            "description" : "v"
+            "default" : false,
+            "description" : "b."
           },
-          "unitOrder" : {
+          "page" : {
             "type" : "integer",
             "format" : "int64",
-            "description" : "a"
+            "default" : 0,
+            "description" : "a",
+            "minimum" : 0
+          },
+          "pageSize" : {
+            "type" : "integer",
+            "format" : "int64",
+            "default" : 10,
+            "description" : "x",
+            "minimum" : 1
           }
         }
-      },
-      "MLString" : {
-        "type" : "object",
-        "additionalProperties" : true,
-        "description" : "a."
       }
     }
   }

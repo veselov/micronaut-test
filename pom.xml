@@ -121,7 +121,7 @@
                             <goal>generate-openapi-client</goal>
                         </goals>
                         <configuration>
-                            <enabled>true</enabled> <!-- Why is that disabled by default? -->
+                            <enabled>true</enabled> <!-- disabled; using openapi-generator-maven-plugin below -->
                             <!-- Path relative to project root or absolute -->
                             <definitionFile>test-3.1.json</definitionFile>
 
@@ -136,10 +136,87 @@
                             <serializationFramework>MICRONAUT_SERDE_JACKSON</serializationFramework>
                             <outputKinds>apis,models,supporting_files</outputKinds>
                             <!-- For Kotlin projects, you can also set <ksp>true</ksp> or <coroutines>true</coroutines> -->
+                            <coroutines>true</coroutines>
+                            <lang>kotlin</lang>
+
                         </configuration>
                     </execution>
                 </executions>
             </plugin>
+
+
+            <!-- use openAPI tools, if needed
+            <plugin>
+                <groupId>org.openapitools</groupId>
+                <artifactId>openapi-generator-maven-plugin</artifactId>
+                <version>7.10.0</version>
+                <executions>
+                    <execution>
+                        <id>generate-micronaut-client</id>
+                        <phase>generate-sources</phase>
+                        <goals>
+                            <goal>generate</goal>
+                        </goals>
+                        <configuration>
+                            <inputSpec>${project.basedir}/test-3.1.json</inputSpec>
+                            <generatorName>java-micronaut-client</generatorName>
+                            <output>${project.build.directory}/generated-sources/openapi-client</output>
+                            <apiPackage>com.acme.clients.api</apiPackage>
+                            <modelPackage>com.acme.clients.model</modelPackage>
+                            <invokerPackage>com.acme.clients.invoker</invokerPackage>
+                            <globalProperties>
+                                <apis>true</apis>
+                                <models>false</models>
+                                <supportingFiles>false</supportingFiles>
+                            </globalProperties>
+                            <configOptions>
+                                <dateLibrary>java8</dateLibrary>
+                                <useBeanValidation>true</useBeanValidation>
+                                <serializationLibrary>micronaut_serde_jackson</serializationLibrary>
+                                <reactive>true</reactive>
+                                <useJakartaEe>true</useJakartaEe>
+                                <modelPropertyNaming>original</modelPropertyNaming>
+                            </configOptions>
+                            <additionalProperties>
+                                <reservedWordsMappings>true=isTrue,false=isFalse,null=_null</reservedWordsMappings>
+                                <nameMappings>true=isTrue,false=isFalse,null=_null</nameMappings>
+                            </additionalProperties>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>generate-java-models</id>
+                        <phase>generate-sources</phase>
+                        <goals>
+                            <goal>generate</goal>
+                        </goals>
+                        <configuration>
+                            <inputSpec>${project.basedir}/test-3.1.json</inputSpec>
+                            <generatorName>java</generatorName>
+                            <output>${project.build.directory}/generated-sources/openapi-models</output>
+                            <modelPackage>com.acme.clients.model</modelPackage>
+                            <invokerPackage>com.acme.clients.invoker</invokerPackage>
+                            <globalProperties>
+                                <models>true</models>
+                                <apis>false</apis>
+                                <supportingFiles>false</supportingFiles>
+                            </globalProperties>
+                            <configOptions>
+                                <dateLibrary>java8</dateLibrary>
+                                <useJakartaEe>true</useJakartaEe>
+                                <useBeanValidation>true</useBeanValidation>
+                                <modelPropertyNaming>original</modelPropertyNaming>
+                                <additionalModelTypeAnnotations>@io.micronaut.serde.annotation.Serdeable
+@io.micronaut.core.annotation.Introspected</additionalModelTypeAnnotations>
+                            </configOptions>
+                            <additionalProperties>
+                                <reservedWordsMappings>true=isTrue,false=isFalse,null=_null</reservedWordsMappings>
+                                <nameMappings>true=isTrue,false=isFalse,null=_null</nameMappings>
+                            </additionalProperties>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            -->
 
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
